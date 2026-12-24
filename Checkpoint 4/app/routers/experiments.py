@@ -1,5 +1,7 @@
 from typing import Annotated, Any, Literal
+
 from fastapi import APIRouter, Depends, Query
+
 from app.deps import DbSession, require_admin
 from app.models import Experiment
 from app.schemas import ExperimentCreate, ExperimentList, ExperimentMetrics, ExperimentOut, Method, MetricOut
@@ -10,7 +12,8 @@ router = APIRouter(prefix="/experiments", tags=["experiments"])
 NOT_FOUND: dict[int | str, dict[str, Any]] = {404: {"description": "Experiment not found"}}
 AUTH: dict[int | str, dict[str, Any]] = {
     401: {"description": "No token or wrong token"},
-    403: {"description": "Admin role required"}}
+    403: {"description": "Admin role required"},
+}
 
 
 @router.get("", summary="List of experiments with filters and pagination")

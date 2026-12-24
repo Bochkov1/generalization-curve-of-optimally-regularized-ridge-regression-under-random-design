@@ -1,9 +1,11 @@
 from datetime import datetime
 from typing import Annotated, Literal
+
 from pydantic import BaseModel, ConfigDict, Field
 
 Method = Literal["ols", "ridge_cv", "ridge_oracle", "knn"]
 SampleSize = Annotated[int, Field(ge=5, le=1000)]
+
 
 class InfoResponse(BaseModel):
     project: str

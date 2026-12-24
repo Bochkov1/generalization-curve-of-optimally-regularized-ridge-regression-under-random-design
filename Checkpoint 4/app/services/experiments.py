@@ -1,9 +1,11 @@
 from fastapi import HTTPException
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
+
 from app.models import Experiment, Metric
 from app.schemas import CompareItem, CompareResponse, ExperimentCreate, ForwardRequest, ForwardResponse
 from app.services.simulation import predict, run_simulation
+
 
 def create_experiment(db: Session, data: ExperimentCreate) -> Experiment:
     experiment = Experiment(**data.model_dump(), dataset_version="gaussian-linear-v1", status="finished")

@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from sqlalchemy import text
+
 from app.deps import DbSession
 from app.schemas import HealthResponse, InfoResponse
 

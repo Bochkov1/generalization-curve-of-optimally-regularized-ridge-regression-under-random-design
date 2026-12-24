@@ -1,8 +1,10 @@
 from typing import Annotated
+
 import jwt
 from fastapi import Depends, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
+
 from app.db import get_db
 from app.security import read_role
 

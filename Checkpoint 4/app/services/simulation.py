@@ -1,10 +1,12 @@
 from typing import Any
+
 import numpy as np
 from sklearn.linear_model import LinearRegression, Ridge, RidgeCV
 from sklearn.model_selection import GridSearchCV
 from sklearn.neighbors import KNeighborsRegressor
 
 LAMBDAS = np.logspace(-3, 3, 61)
+
 
 def make_problem(dim: int, condition_number: float, seed: int) -> tuple[np.ndarray, np.ndarray]:
     rng = np.random.default_rng(seed)
